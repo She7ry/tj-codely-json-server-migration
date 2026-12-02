@@ -326,7 +326,7 @@ Using JS instead of a JSON file, you can create data programmatically.
 
 ```javascript
 // index.js
-module.exports = () => {
+export default () => {
   const data = { users: [] }
   // Create 1000 users
   for (let i = 0; i < 1000; i++) {
@@ -339,6 +339,8 @@ module.exports = () => {
 ```bash
 $ json-server index.js
 ```
+
+CommonJS files (`.cjs`, or `.js` with `module.exports` in a CommonJS package) are supported too.
 
 __Tip__ use modules like [Faker](https://github.com/faker-js/faker), [Casual](https://github.com/boo1ean/casual), [Chance](https://github.com/victorquinn/chancejs) or [JSON Schema Faker](https://github.com/json-schema-faker/json-schema-faker).
 
@@ -381,7 +383,7 @@ You can add your middlewares from the CLI using `--middlewares` option:
 
 ```js
 // hello.js
-module.exports = (req, res, next) => {
+export default (req, res, next) => {
   res.header('X-Hello', 'World')
   next()
 }
@@ -445,7 +447,8 @@ $ npm install json-server --save-dev
 
 ```js
 // server.js
-const jsonServer = require('json-server')
+import jsonServer from 'json-server'
+
 const server = jsonServer.create()
 const router = jsonServer.router('db.json')
 const middlewares = jsonServer.defaults()
@@ -464,8 +467,9 @@ $ node server.js
 The path you provide to the `jsonServer.router` function  is relative to the directory from where you launch your node process. If you run the above code from another directory, it’s better to use an absolute path:
 
 ```js
-const path = require('path')
-const router = jsonServer.router(path.join(__dirname, 'db.json'))
+import { fileURLToPath } from 'node:url'
+
+const router = jsonServer.router(fileURLToPath(new URL('db.json', import.meta.url)))
 ```
 
 For an in-memory database, simply pass an object to `jsonServer.router()`.
@@ -479,7 +483,7 @@ Please note also that `jsonServer.router()` can be used in existing Express proj
 Let's say you want a route that echoes query parameters and another one that set a timestamp on every resource created.
 
 ```js
-const jsonServer = require('json-server')
+import jsonServer from 'json-server'
 const server = jsonServer.create()
 const router = jsonServer.router('db.json')
 const middlewares = jsonServer.defaults()
@@ -513,7 +517,7 @@ server.listen(3000, () => {
 #### Access control example
 
 ```js
-const jsonServer = require('json-server')
+import jsonServer from 'json-server'
 const server = jsonServer.create()
 const router = jsonServer.router('db.json')
 const middlewares = jsonServer.defaults()

@@ -2,6 +2,7 @@
   "name": "json-server",
   "version": "0.17.4",
   "description": "Get a full fake REST API with zero coding in less than 30 seconds",
+  "type": "module",
   "main": "./lib/server/index.js",
   "bin": "./lib/cli/bin.js",
   "files": [
@@ -10,11 +11,12 @@
   ],
   "scripts": {
     "prepare": "husky install",
-    "test": "npm run build && cross-env NODE_ENV=test jest",
-    "start": "babel-node -- src/cli/bin db.json -r routes.json",
-    "lint": "eslint . --ignore-path .gitignore",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && cross-env NODE_ENV=test vitest run",
+    "start": "npm run build && node ./lib/cli/bin.js db.json -r routes.json",
+    "lint": "eslint . --ext .js,.ts --ignore-path .gitignore",
     "fix": "npm run lint -- --fix",
-    "build": "babel src -d lib",
+    "build": "tsc -p tsconfig.build.json",
     "toc": "markdown-toc -i README.md",
     "postversion": "git push && git push --tags",
     "prepublish": "npm test && npm run build"
@@ -41,31 +43,47 @@
     "yargs": "^17.0.1"
   },
   "devDependencies": {
-    "@babel/cli": "^7.12.1",
-    "@babel/core": "^7.12.3",
-    "@babel/node": "^7.12.6",
-    "@babel/preset-env": "^7.12.1",
-    "cross-env": "^7.0.2",
-    "eslint": "^7.13.0",
-    "eslint-config-prettier": "^8.3.0",
-    "eslint-config-standard": "^16.0.1",
-    "eslint-plugin-import": "^2.22.1",
+    "@types/body-parser": "^1.19.6",
+    "@types/compression": "^1.7.5",
+    "@types/cors": "^2.8.17",
+    "@types/errorhandler": "^1.5.3",
+    "@types/express": "^4.17.21",
+    "@types/json-parse-helpfulerror": "^1.0.3",
+    "@types/lodash": "^4.17.0",
+    "@types/lowdb": "^1.0.15",
+    "@types/method-override": "^3.0.0",
+    "@types/mkdirp": "^1.0.0",
+    "@types/morgan": "^1.9.9",
+    "@types/node": "^22.0.0",
+    "@types/os-tmpdir": "^1.0.2",
+    "@types/pluralize": "^0.0.33",
+    "@types/rimraf": "^3.0.0",
+    "@types/server-destroy": "^1.0.4",
+    "@types/supertest": "^6.0.3",
+    "@types/yargs": "^17.0.35",
+    "@typescript-eslint/eslint-plugin": "^5.62.0",
+    "@typescript-eslint/parser": "^5.62.0",
+    "cross-env": "^7.0.3",
+    "eslint": "^7.32.0",
+    "eslint-config-prettier": "^8.10.0",
+    "eslint-config-standard": "^16.0.3",
+    "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-node": "^11.1.0",
     "eslint-plugin-prettier": "^3.1.4",
     "eslint-plugin-promise": "^4.2.1",
-    "eslint-plugin-standard": "^4.1.0",
+    "eslint-plugin-standard": "^4.0.0",
     "husky": "^6.0.0",
-    "jest": "^26.6.3",
     "markdown-toc": "^1.2.0",
     "mkdirp": "^1.0.4",
     "npm-run-all": "^4.1.5",
     "os-tmpdir": "^2.0.0",
-    "prettier": "^2.3.2",
+    "prettier": "^2.8.8",
     "rimraf": "^3.0.2",
     "server-ready": "^0.3.1",
-    "standard": "^17.1.0",
-    "supertest": "^6.0.1",
-    "temp-write": "^4.0.0"
+    "supertest": "^6.3.3",
+    "temp-write": "^4.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   },
   "repository": {
     "type": "git",
@@ -94,9 +112,6 @@
   },
   "homepage": "https://github.com/typicode/json-server",
   "engines": {
-    "node": ">=12"
-  },
-  "jest": {
-    "testURL": "http://localhost/"
+    "node": ">=14"
   }
 }
